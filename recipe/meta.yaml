@@ -15,26 +15,13 @@ source:
   patches:
     ## from https://github.com/archlinux/svntogit-community/tree/packages/julia/trunk
     - patches/julia-hardcoded-libs.patch
-    ## issues with this precompile test, see https://github.com/JuliaLang/julia/issues/43535
-    # - patches/disable-testing-Baz.baz.patch  # [linux]
     - patches/julia-libunwind-1.6.patch  # [linux]
-    # 1.10.3 links suitesparse cuda libs, patch should not be needed for 1.10.4
-    # - patches/suitesparse-no-cuda.patch
-    # suitesparse soname version is hardcoded
-    # - patches/suitesparse-soname.patch
     ## these gmp tests return DivideError rather than OutOfMemoryError on cf ci
     - patches/disable-some-gmp-tests.patch
     ## for some reason, this new change results in weird printouts in cf ci
     - patches/disable-some-cmdlineargs-test.patch
     # missing https://github.com/JuliaLang/julia/issues/52067
     - patches/bf16_darwin.patch
-    # slow build machine stuttery output fix, superseded upstream in 1.13.0 by a rewrite
-    # of stdlib/REPL/src/precompile.jl using the same prompt_ready/activate_done event
-    # synchronization approach, so this no longer applies (and is no longer needed)
-    # - patches/repl-precompile.patch
-    # backport of https://github.com/JuliaLang/julia/pull/60778 (`xcrun --sdk macosx
-    # --show-sdk-version`) is already included upstream as of 1.13.4, so the patch no longer applies
-    # - patches/xcrun-sdk-version.patch  # [osx]
     # v1.12.7 regression from JuliaLang/julia@fde4693fc51 (backport of #61652 + #62152): the
     # Darwin whole_archive macro now unconditionally passes -force_load, which breaks when
     # LIBUTF8PROC is a -lutf8proc flag (USE_SYSTEM_UTF8PROC=1) rather than a static archive path,
