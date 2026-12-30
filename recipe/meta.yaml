@@ -1,6 +1,6 @@
 {% set name = "julia" %}
-{% set version = "1.13.5" %}
-{% set sha256 = "bb3b574b1641c2889600863ee0182c31d2888eec27901471725090f08b1fd98e" %}
+{% set version = "1.13.6" %}
+{% set sha256 = "19e3f584f0f4f5c35bd1af0d72cfbe6b32a015a9def582d777e0ee1379ad33a7" %}
 
 
 package:
