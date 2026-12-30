@@ -1,5 +1,3 @@
-build_platform:
-  osx_arm64: osx_64
 conda_build:
   pkg_format: '2'
 conda_forge_output_validation: true
@@ -8,7 +6,7 @@ github:
   tooling_branch_name: main
 provider:
   linux_aarch64: default
-  osx_arm64: default
+  osx_arm64: azure
 test: native_and_emulated
 workflow_settings:
   store_build_artifacts: true
