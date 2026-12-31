@@ -51,6 +51,9 @@ requirements:
   build:
     - make
     - perl
+    # Julia's deps/tools/jldownload needs a curl runnable on the build machine
+    # (host curl is the target arch when cross-compiling osx-arm64)
+    - curl
     - python
     - {{ compiler('fortran') }}
     - {{ compiler('c') }}
