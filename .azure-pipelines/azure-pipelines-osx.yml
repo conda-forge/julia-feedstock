@@ -28,7 +28,7 @@ jobs:
         resize_partitions: false
         store_build_artifacts: true
         tools_install_dir: ~/miniforge3
-        vm_image: macOS-15
+        vm_image: macOS-15-arm64
         CONFIG_SHORT: osx_arm64_
   timeoutInMinutes: 360
   variables:
